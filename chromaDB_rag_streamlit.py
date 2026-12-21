@@ -140,49 +140,275 @@ def rag_chain(question: str) -> tuple[str, list[dict]]:
 
 
 # =========================
-# 6) Web UI (Yellow 테마)
+# 6) Web UI (밝은 개나리색 테마)
 # =========================
 st.markdown(
     """
     <style>
-        /* Yellow 포인트 컬러 */
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+        /* 밝은 개나리색 컬러 팔레트 */
         :root {
-            --hy-yellow: #F5C518;
-            --hy-yellow-light: #FEF9E7;
-            --hy-yellow-hover: #D4A000;
+            --hy-forsythia: #FFE429;
+            --hy-forsythia-bright: #FFF46B;
+            --hy-forsythia-deep: #FFD700;
+            --hy-cream: #FFFDF2;
+            --hy-cream-soft: #FFF9DC;
+            --hy-border: #F5DA4B;
+            --hy-border-strong: #EBC700;
+            --hy-text: #2B2200;
+            --hy-text-muted: #5A4908;
         }
-        /* 상단 헤더 배너 */
+
+        /* 전체 앱 배경 및 기본 폰트 */
+        .stApp,
+        [data-testid="stAppViewContainer"] {
+            background: linear-gradient(180deg, #FFFDF2 0%, #FFF9DC 100%) !important;
+            color: var(--hy-text) !important;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
+        }
+
+        /* 상단 기본 헤더 및 하단 입력 영역 배경 정리 */
+        [data-testid="stHeader"] {
+            background: rgba(255, 253, 242, 0.85) !important;
+            backdrop-filter: blur(8px);
+        }
+        [data-testid="stHeader"] button,
+        [data-testid="stSidebarCollapseButton"] {
+            color: var(--hy-text-muted) !important;
+        }
+        [data-testid="stBottom"],
+        [data-testid="stBottom"] > div,
+        [data-testid="stBottomBlockContainer"] {
+            background: linear-gradient(180deg, rgba(255, 249, 220, 0) 0%, #FFF9DC 28%, #FFF9DC 100%) !important;
+        }
+
+        /* 본문 여백 */
+        .main .block-container {
+            padding-top: 2rem;
+            padding-bottom: 5rem;
+        }
+
+        /* 상단 헤더 배너 (화사한 개나리 그라데이션) */
         .hy-header {
-            background-color: #F5C518;
-            color: #2D2200;
-            padding: 1.4rem 1.6rem;
-            border-radius: 12px;
-            margin-bottom: 1.2rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFF46B 0%, #FFE429 55%, #FFD700 100%);
+            color: var(--hy-text);
+            padding: 1.7rem 1.9rem;
+            border-radius: 20px;
+            margin-bottom: 1.4rem;
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 26px rgba(240, 198, 0, 0.24);
+        }
+        .hy-header::after {
+            content: "";
+            position: absolute;
+            top: -45px;
+            right: -35px;
+            width: 170px;
+            height: 170px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
+            pointer-events: none;
         }
         .hy-header h2 {
-            margin: 0;
-            font-size: 1.45rem;
-            color: #2D2200;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 1.48rem !important;
+            font-weight: 800 !important;
+            letter-spacing: -0.02em;
+            color: var(--hy-text) !important;
         }
         .hy-header p {
-            margin: 0.4rem 0 0 0;
-            font-size: 0.92rem;
-            color: #4A3800;
+            margin: 0.5rem 0 0 0 !important;
+            padding: 0 !important;
+            font-size: 0.93rem !important;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #4D3E00 !important;
         }
-        /* 사이드바 버튼 스타일 */
+        .hy-header [data-testid="stHeaderActionElements"] {
+            display: none !important;
+        }
+
+        /* 사이드바 스타일 */
+        [data-testid="stSidebar"] {
+            background: linear-gradient(180deg, #FFFBE2 0%, #FFF3AD 100%) !important;
+            border-right: 1px solid #F2DC6E !important;
+        }
+        [data-testid="stSidebar"] h3 {
+            color: #3B2F00 !important;
+            font-size: 1.02rem !important;
+            font-weight: 700 !important;
+            padding-top: 0.2rem !important;
+            margin-bottom: 0.45rem !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+        [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+            color: var(--hy-text-muted) !important;
+            font-size: 0.87rem !important;
+            line-height: 1.65 !important;
+        }
+        [data-testid="stSidebar"] hr {
+            border-color: #ECD355 !important;
+            margin: 1rem 0 !important;
+        }
+
+        /* 인라인 코드 배지 */
+        code {
+            background-color: #FFF2A6 !important;
+            color: #524100 !important;
+            border: 1px solid #F0D654 !important;
+            border-radius: 6px !important;
+            padding: 0.1rem 0.4rem !important;
+            font-size: 0.84em !important;
+        }
+
+        /* 사이드바 및 공통 버튼 스타일 */
         div.stButton > button {
-            border: 1px solid #D4A000;
-            color: #5C4400;
-            background-color: white;
-            border-radius: 8px;
-            width: 100%;
-            text-align: left;
-            transition: all 0.2s ease;
+            border: 1.5px solid #F4D842 !important;
+            color: #3B2F00 !important;
+            background-color: #FFFFFF !important;
+            border-radius: 12px !important;
+            width: 100% !important;
+            padding: 0.68rem 0.9rem !important;
+            display: flex !important;
+            justify-content: flex-start !important;
+            align-items: center !important;
+            text-align: left !important;
+            box-shadow: 0 2px 8px rgba(209, 173, 0, 0.09) !important;
+            transition: all 0.2s ease !important;
+        }
+        div.stButton > button p {
+            color: #3B2F00 !important;
+            font-size: 0.87rem !important;
+            font-weight: 500 !important;
+            line-height: 1.45 !important;
+            text-align: left !important;
+            margin: 0 !important;
         }
         div.stButton > button:hover {
-            background-color: #F5C518;
-            color: #2D2200;
-            border-color: #D4A000;
+            background-color: #FFE73A !important;
+            border-color: var(--hy-border-strong) !important;
+            color: var(--hy-text) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(235, 196, 0, 0.26) !important;
+        }
+        div.stButton > button:hover p {
+            color: var(--hy-text) !important;
+        }
+        div.stButton > button:focus,
+        div.stButton > button:active {
+            border-color: var(--hy-border-strong) !important;
+            box-shadow: 0 0 0 3px rgba(255, 224, 41, 0.35) !important;
+            outline: none !important;
+        }
+
+        /* 채팅 메시지 카드 */
+        [data-testid="stChatMessage"] {
+            background-color: #FFFFFF !important;
+            border: 1px solid #F6E48A !important;
+            border-left: 4px solid #FFE12B !important;
+            border-radius: 16px !important;
+            padding: 1rem 1.15rem !important;
+            margin-bottom: 0.85rem !important;
+            box-shadow: 0 4px 14px rgba(176, 144, 0, 0.07) !important;
+        }
+        [data-testid="stChatMessage"] [data-testid="stMarkdownContainer"],
+        [data-testid="stChatMessage"] p,
+        [data-testid="stChatMessage"] li,
+        [data-testid="stChatMessage"] span {
+            color: var(--hy-text) !important;
+            line-height: 1.65 !important;
+        }
+        [data-testid="stChatMessageAvatarCustom"] {
+            background-color: #FFF29C !important;
+            border: 1.5px solid #F3D53B !important;
+            border-radius: 50% !important;
+            box-shadow: 0 2px 6px rgba(219, 182, 0, 0.16);
+        }
+
+        /* 참고 문서 Expander */
+        [data-testid="stExpander"] {
+            background-color: #FFFBEA !important;
+            border: 1px solid #F3DF75 !important;
+            border-radius: 12px !important;
+            overflow: hidden;
+            margin-top: 0.65rem;
+        }
+        [data-testid="stExpander"] summary {
+            background-color: #FFF7CC !important;
+            color: #4A3B00 !important;
+            font-weight: 600 !important;
+            font-size: 0.9rem !important;
+            padding: 0.6rem 0.9rem !important;
+        }
+        [data-testid="stExpander"] summary:hover {
+            background-color: #FFEE8F !important;
+            color: var(--hy-text) !important;
+        }
+        [data-testid="stExpander"] [data-testid="stCaptionContainer"],
+        [data-testid="stExpander"] [data-testid="stCaptionContainer"] p {
+            color: #574708 !important;
+            line-height: 1.6 !important;
+        }
+
+        /* 하단 채팅 입력창 */
+        [data-testid="stChatInput"] {
+            background-color: #FFFFFF !important;
+            border: 2px solid #F5D942 !important;
+            border-radius: 18px !important;
+            box-shadow: 0 4px 18px rgba(235, 196, 0, 0.16) !important;
+            transition: all 0.2s ease !important;
+        }
+        [data-testid="stChatInput"]:focus-within {
+            border-color: #F0C200 !important;
+            box-shadow: 0 0 0 4px rgba(255, 228, 41, 0.30) !important;
+        }
+        [data-testid="stChatInput"] > div,
+        [data-testid="stChatInput"] [data-baseweb="textarea"],
+        [data-testid="stChatInput"] [data-baseweb="base-input"] {
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+        [data-testid="stChatInput"] textarea {
+            color: var(--hy-text) !important;
+            caret-color: var(--hy-text) !important;
+            background-color: transparent !important;
+        }
+        [data-testid="stChatInput"] textarea::placeholder {
+            color: #917E36 !important;
+        }
+        [data-testid="stChatInput"] button {
+            background-color: #FFE429 !important;
+            color: var(--hy-text) !important;
+            border-radius: 12px !important;
+            transition: background-color 0.2s ease !important;
+        }
+        [data-testid="stChatInput"] button:hover {
+            background-color: #FFD400 !important;
+        }
+
+        /* 스피너 텍스트 */
+        [data-testid="stSpinner"] p {
+            color: var(--hy-text-muted) !important;
+        }
+
+        /* 스크롤바 포인트 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9DC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F2D74A;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E5C100;
         }
     </style>
     """,
